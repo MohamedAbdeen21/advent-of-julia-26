@@ -6,7 +6,7 @@ project_hash = "f157bef05b1f318fff48e0f9f94234b40d5cdbb3"
 
 [[deps.Advent]]
 deps = ["Test"]
-path = "Advent"
+path = "advent"
 uuid = "10c6670f-4064-47c1-8f1c-fc23fe5f9484"
 version = "0.1.0"
 
