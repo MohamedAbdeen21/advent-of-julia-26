@@ -1,0 +1,6 @@
+[deps]
+Advent = "10c6670f-4064-47c1-8f1c-fc23fe5f9484"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+Advent = {path = ".."}

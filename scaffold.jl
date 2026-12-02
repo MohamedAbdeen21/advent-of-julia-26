@@ -2,7 +2,7 @@
 #
 #   julia scaffold.jl <day> [--year YYYY] [--input-only]
 #
-# Creates dayXX/ with solve.jl, test.jl, example.txt and input.txt.
+# Creates days/dayXX/ with solve.jl, test.jl, example.txt and input.txt.
 # Needs AOC_SESSION_TOKEN in .env (or in the environment): the value of the
 # `session` cookie from adventofcode.com.
 
@@ -102,7 +102,7 @@ function main(args)
     day === nothing && error("usage: julia scaffold.jl <day> [--year YYYY] [--input-only]")
 
     token = load_token()
-    dir = joinpath(ROOT, "day" * lpad(day, 2, '0'))
+    dir = joinpath(ROOT, "days", "day" * lpad(day, 2, '0'))
     mkpath(dir)
     base = "https://adventofcode.com/$year/day/$day"
 

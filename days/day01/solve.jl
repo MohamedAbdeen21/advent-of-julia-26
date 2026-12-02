@@ -4,7 +4,7 @@ using Test
 function multiply_top_3(dict::Vector{Pair{Int,Int}})::Int
     total = 1
 
-    for (k, v) in dict[1:3]
+    for (k, _) in dict[1:3]
         total *= k
     end
 
@@ -17,7 +17,7 @@ function solve(file::String, part::Int)::Int
     frequency = Dict{Int,Int}()
 
     for number in numbers
-		frequency[number] = get(frequency, number, 0) + 1
+        frequency[number] = get(frequency, number, 0) + 1
     end
 
     sorted = sort(collect(frequency), by=x -> x.second, rev=(part==1))
@@ -26,7 +26,7 @@ function solve(file::String, part::Int)::Int
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
-	f = "./input.txt"
+    f = "./input.txt"
     println(solve(f, 1))
     println(solve(f, 2))
 end
