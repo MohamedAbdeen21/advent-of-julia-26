@@ -64,7 +64,7 @@ function solve(file::String, part::Int)::Int
 end
 
 if abspath(PROGRAM_FILE) == @__FILE__
-	f = "input.txt"
+    f = "input.txt"
     println(solve(f, 1))
     println(solve(f, 2))
 end
