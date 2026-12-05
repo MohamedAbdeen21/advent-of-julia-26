@@ -26,27 +26,27 @@ end
 function fetch(url, token)
     io = IOBuffer()
     try
-        Downloads.download(url, io; headers=["Cookie" => "session=$token", "User-Agent" => USER_AGENT])
+        Downloads.download(url, io; headers = ["Cookie" => "session=$token", "User-Agent" => USER_AGENT])
     catch e
         e isa Downloads.RequestError || rethrow()
         error("Failed to fetch $url ($(e.response.status)). Is the puzzle unlocked and the token valid?")
     end
-    String(take!(io))
+    return String(take!(io))
 end
 
 function unescape_html(s)
     s = replace(s, r"<[^>]+>" => "")   # drop <em> etc.
-    replace(s, "&lt;" => "<", "&gt;" => ">", "&quot;" => "\"", "&#39;" => "'", "&amp;" => "&")
+    return replace(s, "&lt;" => "<", "&gt;" => ">", "&quot;" => "\"", "&#39;" => "'", "&amp;" => "&")
 end
 
 # Best effort: the first <pre><code> block on the puzzle page is almost always the example.
 function extract_example(html)
     m = match(r"<pre><code>(.*?)</code></pre>"s, html)
-    m === nothing ? nothing : unescape_html(m[1])
+    return m === nothing ? nothing : unescape_html(m[1])
 end
 
 function write_new(path, content)
-    if isfile(path)
+    return if isfile(path)
         println("  skip   $(relpath(path, ROOT)) (already exists)")
     else
         write(path, content)
@@ -120,7 +120,7 @@ function main(args)
     end
     write_new(joinpath(dir, "example.txt"), example)
     write_new(joinpath(dir, "solve.jl"), solve_template())
-    write_new(joinpath(dir, "test.jl"), test_template(basename(dir)))
+    return write_new(joinpath(dir, "test.jl"), test_template(basename(dir)))
 end
 
 main(ARGS)

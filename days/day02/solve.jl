@@ -7,7 +7,7 @@ function solve(file::String, part::Int)::Int
 
     if part == 2
         colors["r"] = 7
-        sort!(dirs, by=x -> colors[x], rev=true)
+        sort!(dirs, by = x -> colors[x], rev = true)
     end
 
     n = length(colors)

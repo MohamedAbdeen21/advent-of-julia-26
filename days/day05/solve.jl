@@ -1,32 +1,32 @@
 using Advent
 
 function appendA(a::Char)::Function
-    input -> input == "0" ? string(a) : input * a
+    return input -> input == "0" ? string(a) : input * a
 end
 
 function mulA(a::Char)::Function
     a = parse(Int, a)
-    input -> string(parse(Int, input) * a)
+    return input -> string(parse(Int, input) * a)
 end
 
 function divA(a::Char)::Function
     a = parse(Int, a)
-    input -> string(parse(Int, input) ÷ a)
+    return input -> string(parse(Int, input) ÷ a)
 end
 
 function replaceAB(a::Char, b::Char)::Function
-    input -> string(parse(Int, replace(input, a => b)))
+    return input -> string(parse(Int, replace(input, a => b)))
 end
 
-oct(input) = string(parse(Int, input), base=8)
+oct(input) = string(parse(Int, input), base = 8)
 
-bksp(input) = length(input) == 1 ? "0" : input[1:(end-1)]
+bksp(input) = length(input) == 1 ? "0" : input[1:(end - 1)]
 
 function make_operation(instruction::AbstractString)::Function
     # trim the [ ]
-    operation = instruction[2:(end-1)]
+    operation = instruction[2:(end - 1)]
     symbol = operation[1]
-    if symbol == '*'
+    return if symbol == '*'
         mulA(operation[2])
     elseif symbol == '/'
         divA(operation[2])
@@ -47,7 +47,7 @@ function recurse!(stop::Function, depth::Int, result::String, seen::Set{String},
     stop(depth, result) && return
     push!(seen, result)
 
-    foreach(op -> recurse!(stop, depth + 1, op(result), seen, operations), operations)
+    return foreach(op -> recurse!(stop, depth + 1, op(result), seen, operations), operations)
 end
 
 function solve(file::String, part::Int)::Int
@@ -57,8 +57,8 @@ function solve(file::String, part::Int)::Int
     operations = make_operation.(lines)
 
     stop = part == 1 ?
-           (depth, _) -> depth > 3 :
-           (_, result) -> length(result) > 4 || result in seen
+        (depth, _) -> depth > 3 :
+        (_, result) -> length(result) > 4 || result in seen
 
     recurse!(stop, 0, "0", seen, operations)
 

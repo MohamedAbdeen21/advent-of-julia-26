@@ -15,13 +15,15 @@ end
 
 # Previously used for part 1 and was fast enough to produce a result.
 # set `target = Regex("^" * replace(line, '?' => '.'))`
-function brute_force(n::Int, target::Regex, prefix::String="")
+function brute_force(n::Int, target::Regex, prefix::String = "")
     if n == 0
-        return startswith(prefix ^ 10, target)
+        return startswith(prefix^10, target)
     end
 
-    return any(c -> brute_force(n - 1, target, prefix * c),
-        ["r", "o", "y", "g", "b", "v"])
+    return any(
+        c -> brute_force(n - 1, target, prefix * c),
+        ["r", "o", "y", "g", "b", "v"]
+    )
 end
 
 function does_n_work(n::Int, line::String)
@@ -30,7 +32,7 @@ function does_n_work(n::Int, line::String)
         char == '?' && continue
 
         # This damn 1-indexing
-        index = (i%n) + 1
+        index = (i % n) + 1
         if slots[index] != '.' && slots[index] != char
             # different letters share the same slot, can't be the pattern
             return false
